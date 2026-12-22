@@ -99,6 +99,8 @@ export const emptyPage = (): PageInput => ({
   accent: 'pink',
   nyu: true,
   timezone: 'Europe/Berlin',
+  imprint_url: '',
+  privacy_url: '',
   groups: [],
 });
 

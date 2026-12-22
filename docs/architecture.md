@@ -109,6 +109,7 @@ Auf jedem Host, ohne Session:
 - `render.rs` baut HTML ohne Templates; jeder Text aus der DB läuft durch `esc`. Keine Cookies,
   keine fremden Quellen, CSP `default-src 'none'` + `'self'` für CSS/JS/Schrift. Das JS ist
   optional (Pfeiltasten über die Tagesbalken, Escape schließt Tooltips).
+- `imprint_url`/`privacy_url` (optional, nur http/https) stehen als Links im Fuß jeder Seite.
 - Gesamtzustand → Nyu: alle down → `outage`/sad, irgendwas down/degraded → `partial`/puzzled
   (es gibt kein „worried“), Wartung → sleepy, sonst happy. `pending`/`paused` zählen nicht.
 - 90 Tagesbalken in der Seiten-Zeitzone aus den Zustands-Events (`status::days`).

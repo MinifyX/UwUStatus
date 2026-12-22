@@ -70,7 +70,7 @@ pub async fn start<N: DeadManNotifier>(config: &Config, timing: Timing, notifier
         };
         let tcp = tokio::net::TcpListener::bind(address).await.map_err(|e| format!("{address}: {e}"))?;
         page = Some(tcp.local_addr().map_err(|e| e.to_string())?);
-        let app = crate::page::router(live.clone(), image);
+        let app = crate::page::router(live.clone(), image, &config.emergency);
         tasks.push(tokio::spawn(crate::page::serve(tcp, app)));
     }
     let ctx = Arc::new(Ctx::new().map_err(|e| format!("Prüf-Kontext: {e}"))?);

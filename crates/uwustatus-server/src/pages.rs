@@ -81,6 +81,11 @@ pub struct PageConfig {
     /// Days and times on the page are local to this zone.
     #[serde(default = "berlin")]
     pub timezone: String,
+    /// Footer links to the operator's legal pages, empty = no link.
+    #[serde(default)]
+    pub imprint_url: String,
+    #[serde(default)]
+    pub privacy_url: String,
     #[serde(default)]
     pub groups: Vec<Group>,
 }
@@ -220,6 +225,12 @@ fn validate(c: &Connection, state: &AppState, id: Option<i64>, input: &mut PageI
     }
     if jiff::tz::TimeZone::get(&p.timezone).is_err() {
         return Err("Unbekannte Zeitzone".into());
+    }
+    for (what, url) in [("Impressum", &mut p.imprint_url), ("Datenschutz", &mut p.privacy_url)] {
+        *url = url.trim().to_owned();
+        if !url.is_empty() && (url.len() > 2000 || !crate::monitors::url_ok(url)) {
+            return Err(format!("{what}: nur http(s)-URLs, höchstens 2000 Zeichen"));
+        }
     }
     let admin = normalize_host(&state.config.public_authority());
     for domain in &mut p.domains {

@@ -46,6 +46,9 @@ pub struct EmergencyConfig {
     pub listen: Option<SocketAddr>,
     /// Optional picture (PNG) shown on the page, e.g. a Nyu sticker.
     pub image: Option<PathBuf>,
+    /// Footer links to the operator's legal pages (http/https), empty = no link.
+    pub imprint_url: String,
+    pub privacy_url: String,
 }
 
 /// The file that was named, else the installed one if it exists.
@@ -64,7 +67,15 @@ impl Config {
             figment = figment.merge(Toml::file(path));
         }
         figment = figment.merge(Env::prefixed("UWUSTATUS_SATELLITE_").split("__").ignore(&["config"]));
-        figment.extract().map_err(|e| format!("Konfiguration ungültig: {e}"))
+        let config: Config = figment.extract().map_err(|e| format!("Konfiguration ungültig: {e}"))?;
+        for (name, url) in
+            [("imprint_url", &config.emergency.imprint_url), ("privacy_url", &config.emergency.privacy_url)]
+        {
+            if !url.is_empty() {
+                uwustatus_notify::http_url(url, &format!("emergency.{name}"))?;
+            }
+        }
+        Ok(config)
     }
 }
 
@@ -81,6 +92,10 @@ mod tests {
         assert_eq!(config.listen.port(), 9000);
         assert_eq!(config.emergency.listen, Some("127.0.0.1:8090".parse().unwrap()));
         assert_eq!(config.buffer_limit, 10_000);
+        std::fs::write(&path, "[emergency]\nimprint_url = \"https://example.com/imprint\"\n").unwrap();
+        assert_eq!(Config::load(Some(&path)).unwrap().emergency.imprint_url, "https://example.com/imprint");
+        std::fs::write(&path, "[emergency]\nprivacy_url = \"javascript:alert(1)\"\n").unwrap();
+        assert!(Config::load(Some(&path)).unwrap_err().contains("emergency.privacy_url"));
         std::fs::write(&path, "unknown = 1\n").unwrap();
         assert!(Config::load(Some(&path)).is_err());
     }

@@ -91,9 +91,22 @@ function PreviewLink({ page }: { page: StatusPage }) {
 }
 
 function toInput(page: StatusPage): PageInput {
-  const { slug, title, description, domains, lang, auto_lang, accent, nyu, timezone, groups } =
-    page;
-  return { slug, title, description, domains, lang, auto_lang, accent, nyu, timezone, groups };
+  const { slug, title, description, domains, lang, auto_lang, accent, nyu, timezone } = page;
+  const { imprint_url, privacy_url, groups } = page;
+  return {
+    slug,
+    title,
+    description,
+    domains,
+    lang,
+    auto_lang,
+    accent,
+    nyu,
+    timezone,
+    imprint_url,
+    privacy_url,
+    groups,
+  };
 }
 
 // Whole class names, so Tailwind finds them.
@@ -252,6 +265,30 @@ function PageEditor({ id }: { id: number | 'new' }) {
                     ))}
                   </datalist>
                 </>
+              )}
+            </Field>
+            <Field label={t('pages.imprint')} hint={t('pages.legalHint')}>
+              {(fid) => (
+                <TextInput
+                  id={fid}
+                  type="url"
+                  maxLength={2000}
+                  placeholder="https://example.com/impressum"
+                  value={draft.imprint_url}
+                  onChange={(e) => set({ imprint_url: e.target.value })}
+                />
+              )}
+            </Field>
+            <Field label={t('pages.privacy')} hint={t('pages.legalHint')}>
+              {(fid) => (
+                <TextInput
+                  id={fid}
+                  type="url"
+                  maxLength={2000}
+                  placeholder="https://example.com/datenschutz"
+                  value={draft.privacy_url}
+                  onChange={(e) => set({ privacy_url: e.target.value })}
+                />
               )}
             </Field>
             <Field label={t('pages.lang')}>

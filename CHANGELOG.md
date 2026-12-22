@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Status pages: optional footer links to a legal notice and a privacy policy, set per page in the editor (http/https only). The satellite's emergency page takes them from `[emergency] imprint_url` and `privacy_url` in `satellite.toml`.
+
 ## 0.2.1
 
 - Accessibility: the notification history table announces its column headers correctly.

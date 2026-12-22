@@ -70,6 +70,8 @@ async fn page_crud_validation_and_host_dispatch() {
         json!({ "slug": "x", "title": "x", "domains": ["not a host"] }),
         json!({ "slug": "x", "title": "x", "timezone": "Mars/Base" }),
         json!({ "slug": "x", "title": "x", "groups": [{ "name": "g", "monitors": [{ "id": 999 }] }] }),
+        json!({ "slug": "x", "title": "x", "imprint_url": "javascript:alert(1)" }),
+        json!({ "slug": "x", "title": "x", "privacy_url": "/privacy" }),
         json!({ "slug": "main", "title": "x" }),
     ] {
         let reply = env.send("POST", "/api/pages", Some(&cookie), Some(bad.clone())).await;
@@ -168,6 +170,24 @@ async fn auto_lang_and_nyu_off() {
     let html = text(&reply);
     assert!(html.contains("<html lang=\"en\">") && html.contains("All systems operational"));
     assert!(html.contains("class=\"dot\"") && !html.contains("<svg"));
+}
+
+#[tokio::test]
+async fn legal_links_in_the_footer() {
+    let env = env().await;
+    let cookie = env.admin().await;
+    let page = json!({ "slug": "legal", "title": "T", "domains": [PAGE_HOST], "auto_lang": true,
+        "imprint_url": " https://example.com/imprint ", "privacy_url": "https://example.com/privacy?a=1&b=\"2" });
+    assert_eq!(env.send("POST", "/api/pages", Some(&cookie), Some(page)).await.status, StatusCode::CREATED);
+    for uri in ["/", "/history"] {
+        let reply = env.get_on(PAGE_HOST, uri, &[]).await;
+        assert!(text(&reply).contains(
+            "<a href=\"https://example.com/imprint\">Impressum</a>\
+<a href=\"https://example.com/privacy?a=1&amp;b=&quot;2\">Datenschutz</a>"
+        ));
+    }
+    let en = env.get_on(PAGE_HOST, "/", &[("accept-language", "en")]).await;
+    assert!(text(&en).contains(">Legal notice</a>") && text(&en).contains(">Privacy</a>"));
 }
 
 #[tokio::test(start_paused = true)]

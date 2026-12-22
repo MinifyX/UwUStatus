@@ -57,6 +57,8 @@ async fn satellite(dir: &std::path::Path, page: bool) -> (Agent, PairingCode) {
         Config { listen: (Ipv4Addr::LOCALHOST, 0).into(), state_dir: dir.to_path_buf(), ..Config::default() };
     if page {
         config.emergency.listen = Some((Ipv4Addr::LOCALHOST, 0).into());
+        config.emergency.imprint_url = "https://example.com/imprint".into();
+        config.emergency.privacy_url = "https://example.com/privacy".into();
     }
     let mut notifier = NotifyNotifier::new().unwrap();
     notifier.retry = [Duration::from_millis(10); 2];
@@ -153,7 +155,9 @@ async fn emergency_page_shows_own_results() {
     assert!(html.contains("Beispiel &lt;Status&gt;"));
     assert!(html.contains("Website</span><span class=\"state ok\">in Betrieb"), "{html}");
     assert!(html.contains("Mail</span><span class=\"state none\">keine Daten"));
-    assert!(!html.contains("http://") && !html.contains("https://"), "nothing from elsewhere");
+    let legal = "<a href=\"https://example.com/imprint\">Impressum</a> · <a href=\"https://example.com/privacy\">Datenschutz</a>";
+    assert!(html.contains(legal), "{html}");
+    assert!(!html.replace(legal, "").contains("://"), "nothing from elsewhere");
     let english = client.get(&page).header("host", "status.example.com").header("accept-language", "en-GB,en;q=0.8");
     assert!(english.send().await.unwrap().text().await.unwrap().contains("Main instance unreachable since"));
 }

@@ -133,7 +133,7 @@ fn host_ok(host: &str) -> bool {
     (1..=253).contains(&host.len()) && !host.chars().any(|c| c.is_whitespace() || c.is_control())
 }
 
-fn url_ok(url: &str) -> bool {
+pub fn url_ok(url: &str) -> bool {
     url::Url::parse(url).is_ok_and(|u| matches!(u.scheme(), "http" | "https") && u.host().is_some())
 }
 

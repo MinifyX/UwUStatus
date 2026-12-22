@@ -38,6 +38,8 @@ struct Texts {
     running: &'static str,
     scheduled: &'static str,
     history: &'static str,
+    imprint: &'static str,
+    privacy: &'static str,
     no_history: &'static str,
     since: &'static str,
     resolved_at: &'static str,
@@ -91,6 +93,8 @@ const DE: Texts = Texts {
     running: "Läuft gerade",
     scheduled: "Geplant",
     history: "Vorfall-Archiv",
+    imprint: "Impressum",
+    privacy: "Datenschutz",
     no_history: "Keine Vorfälle in diesem Zeitraum.",
     since: "seit",
     resolved_at: "behoben",
@@ -122,6 +126,8 @@ const EN: Texts = Texts {
     running: "In progress",
     scheduled: "Scheduled",
     history: "Incident history",
+    imprint: "Legal notice",
+    privacy: "Privacy",
     no_history: "No incidents in this period.",
     since: "since",
     resolved_at: "resolved",
@@ -181,6 +187,11 @@ fn shell(v: &View, title: &str, main: &str) -> String {
     } else {
         format!("<p class=\"desc\">{}</p>", esc(&p.description))
     };
+    let legal: String = [(&p.imprint_url, t.imprint), (&p.privacy_url, t.privacy)]
+        .into_iter()
+        .filter(|(url, _)| !url.is_empty())
+        .map(|(url, label)| format!("<a href=\"{}\">{label}</a>", esc(url)))
+        .collect();
     format!(
         "<!doctype html>\n<html lang=\"{lang}\"><head><meta charset=\"utf-8\">\
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\
@@ -192,7 +203,7 @@ fn shell(v: &View, title: &str, main: &str) -> String {
 <body class=\"accent-{accent}\"><a class=\"skip\" href=\"#main\">{skip}</a><div class=\"wrap\">\
 <header class=\"top\">{logo}<h1><a href=\"{base}/\">{page_title}</a></h1></header>{description}\
 <main id=\"main\">{main}</main><footer><a href=\"{base}/history\">{history}</a>\
-<a href=\"{base}/feed.atom\">Atom</a><a href=\"{base}/feed.rss\">RSS</a><span>UwUStatus</span></footer></div></body></html>\n",
+<a href=\"{base}/feed.atom\">Atom</a><a href=\"{base}/feed.rss\">RSS</a>{legal}<span>UwUStatus</span></footer></div></body></html>\n",
         lang = t.lang,
         title = esc(title),
         accent = p.accent.as_str(),

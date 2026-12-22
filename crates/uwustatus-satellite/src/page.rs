@@ -17,19 +17,24 @@ use tokio::net::TcpListener;
 use tokio::sync::Semaphore;
 use uwustatus_probe::Status;
 
+use crate::config::EmergencyConfig;
 use crate::{Live, utc};
 
 #[derive(Clone)]
 struct Page {
     live: Arc<Live>,
     image: Option<Arc<Vec<u8>>>,
+    imprint_url: String,
+    privacy_url: String,
 }
 
-pub fn router(live: Arc<Live>, image: Option<Vec<u8>>) -> Router {
-    Router::new()
-        .route("/", get(index))
-        .route("/image.png", get(picture))
-        .with_state(Page { live, image: image.map(Arc::new) })
+pub fn router(live: Arc<Live>, image: Option<Vec<u8>>, config: &EmergencyConfig) -> Router {
+    Router::new().route("/", get(index)).route("/image.png", get(picture)).with_state(Page {
+        live,
+        image: image.map(Arc::new),
+        imprint_url: config.imprint_url.clone(),
+        privacy_url: config.privacy_url.clone(),
+    })
 }
 
 /// Open connections at most; one stranger must not use up the file descriptors the checks need.
@@ -137,8 +142,15 @@ async fn index(State(page): State<Page>, headers: HeaderMap) -> Response {
         );
     }
     let image = if page.image.is_some() { "<img src=\"/image.png\" alt=\"\" width=\"96\" height=\"96\">" } else { "" };
-    let footer =
+    let mut footer =
         format!("{} „{}“ · UwUStatus", t("Gemeldet vom Satelliten", "Reported by the satellite"), escape(&config.name));
+    for (url, label) in
+        [(&page.imprint_url, t("Impressum", "Legal notice")), (&page.privacy_url, t("Datenschutz", "Privacy"))]
+    {
+        if !url.is_empty() {
+            let _ = write!(footer, " · <a href=\"{}\">{label}</a>", escape(url));
+        }
+    }
     let html = format!(
         r#"<!doctype html>
 <html lang="{lang}">
@@ -165,6 +177,7 @@ li:first-child {{ border-top: 0; }}
 .state.ok {{ color: var(--ok-ink); }} .state.warn {{ color: var(--warn-ink); }} .state.down {{ color: var(--down-ink); }} .state.none {{ color: var(--muted); }}
 .at {{ grid-column: 2 / 4; color: var(--muted); font-size: .85rem; }}
 footer {{ margin-top: 1.5rem; color: var(--muted); font-size: .85rem; }}
+footer a {{ color: inherit; }}
 </style>
 </head>
 <body>

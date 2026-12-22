@@ -148,7 +148,7 @@ pub const WEBHOOK_SIGNATURE: &str = "X-UwUStatus-Signature";
 const MAX_RESPONSE: usize = 64 * 1024;
 const TIMEOUT: Duration = Duration::from_secs(15);
 
-fn http_url(value: &str, what: &str) -> Result<Url, String> {
+pub fn http_url(value: &str, what: &str) -> Result<Url, String> {
     match Url::parse(value) {
         Ok(url) if matches!(url.scheme(), "http" | "https") && url.host().is_some() => Ok(url),
         _ => Err(format!("{what}: nur http(s)-URLs")),

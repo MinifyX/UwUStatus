@@ -31,6 +31,9 @@ export interface PageInput {
   accent: Accent;
   nyu: boolean;
   timezone: string;
+  /** Footer links, '' = no link. */
+  imprint_url: string;
+  privacy_url: string;
   groups: PageGroup[];
 }
 

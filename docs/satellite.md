@@ -37,6 +37,9 @@ Die Notfallseite lauscht auf `[emergency] listen` (Vorschlag `127.0.0.1:8090`) u
 die gewählten Monitore mit dem letzten bekannten Stand. Sie antwortet nur, wenn sie in
 UwUStatus aktiviert ist und der `Host` zur eingestellten Domain passt. Davor einen
 Reverse-Proxy mit TLS setzen, siehe `deploy/satellite/Caddyfile`.
+Links zu Impressum und Datenschutz im Fuß der Notfallseite kommen aus `[emergency] imprint_url`
+und `privacy_url` (nur http/https), nicht aus der Hauptinstanz; nach einer Änderung den Dienst
+neu starten.
 
 ## Sicherheit
 

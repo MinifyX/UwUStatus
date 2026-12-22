@@ -18,3 +18,7 @@ log = "info"
 listen = "127.0.0.1:8090"
 # Optionales Logo als PNG.
 # image = "/etc/uwustatus-satellite/logo.png"
+# Optionale Links im Fuß der Notfallseite (http/https). Die Domain dieser Links sollte auch
+# erreichbar sein, wenn die Hauptinstanz ausfällt.
+# imprint_url = "https://example.com/impressum"
+# privacy_url = "https://example.com/datenschutz"

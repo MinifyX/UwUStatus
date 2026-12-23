@@ -16,6 +16,7 @@ pub mod ingest;
 pub mod local;
 pub mod maintenance;
 pub mod monitors;
+pub mod nyu;
 pub mod oidc;
 pub mod pages;
 pub mod planner;

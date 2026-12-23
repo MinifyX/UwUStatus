@@ -57,6 +57,9 @@ pub async fn preview(
 
 fn serve(state: &AppState, page: Page, base: &str, sub: &str, headers: &HeaderMap, origin: String) -> Response {
     let lang = language(&page, headers);
+    if let Some(file) = sub.strip_prefix("/_status/nyu/") {
+        return crate::nyu::status_file(file);
+    }
     if let Some(file) = sub.strip_prefix("/_status/") {
         return render::asset(file);
     }

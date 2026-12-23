@@ -320,7 +320,7 @@ function PageEditor({ id }: { id: number | 'new' }) {
                     key={accent}
                     className={`flex h-10 cursor-pointer items-center gap-2 rounded-full border px-3 text-[13.5px] has-focus-visible:shadow-focus ${
                       draft.accent === accent
-                        ? 'border-pink bg-pink-tint font-semibold text-pink-ink'
+                        ? 'border-accent bg-accent-tint font-semibold text-accent-ink'
                         : 'border-control'
                     }`}
                   >

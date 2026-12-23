@@ -307,11 +307,11 @@ function MaintenanceBody({ existing }: { existing: Maintenance | null }) {
                 {WEEKDAYS.map((n) => (
                   <label
                     key={n}
-                    className="flex min-h-9 items-center gap-2 rounded-full border border-hairline px-3 has-checked:border-pink has-checked:bg-pink-tint"
+                    className="flex min-h-9 items-center gap-2 rounded-full border border-hairline px-3 has-checked:border-accent has-checked:bg-accent-tint"
                   >
                     <input
                       type="checkbox"
-                      className="size-4 accent-pink"
+                      className="size-4"
                       aria-invalid={errors.weekdays ? true : undefined}
                       checked={d.weekdays.includes(n)}
                       onChange={(e) => set('weekdays', toggleIn(d.weekdays, n, e.target.checked))}
@@ -354,7 +354,7 @@ function MaintenanceBody({ existing }: { existing: Maintenance | null }) {
               <label key={m.id} className="flex min-h-9 items-center gap-2.5">
                 <input
                   type="checkbox"
-                  className="size-4 accent-pink"
+                  className="size-4"
                   aria-invalid={errors.monitors ? true : undefined}
                   checked={d.monitors.includes(m.id)}
                   onChange={(e) => set('monitors', toggleIn(d.monitors, m.id, e.target.checked))}
@@ -370,7 +370,7 @@ function MaintenanceBody({ existing }: { existing: Maintenance | null }) {
               <label key={g} className="flex min-h-9 items-center gap-2.5">
                 <input
                   type="checkbox"
-                  className="size-4 accent-pink"
+                  className="size-4"
                   checked={d.groups.includes(g)}
                   onChange={(e) => {
                     set('groups', toggleIn(d.groups, g, e.target.checked));

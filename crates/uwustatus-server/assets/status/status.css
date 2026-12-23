@@ -1,4 +1,4 @@
-/* UwUStatus public status page. Values from @uwusuite/design tokens; the server appends nyu.css. */
+/* UwUStatus public status page. Values from @uwusuite/design tokens. */
 @font-face {
   font-family: "UwU Sans";
   src: url("uwu-sans.woff2") format("woff2");
@@ -101,6 +101,8 @@ h2.section { font-size: 1.1rem; margin: 2rem 0 0.75rem; }
 .mon-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; justify-content: space-between; }
 .mon-name { font-weight: 600; }
 .mon-meta { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+/* Figures that change keep their width (UwUSuite: time, tables, live numbers). */
+time, .axis, .tip { font-variant-numeric: tabular-nums; }
 .pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0.65rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
 .pill::before { font-weight: 800; }
 .s-up { background: var(--ok-tint); color: var(--ok-ink); }

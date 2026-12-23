@@ -166,7 +166,7 @@ function Tokens() {
               <label key={s} className="flex items-center gap-2">
                 <input
                   type="checkbox"
-                  className="size-4 accent-pink"
+                  className="size-4"
                   checked={scopes.includes(s)}
                   onChange={(e) =>
                     setScopes(e.target.checked ? [...scopes, s] : scopes.filter((x) => x !== s))

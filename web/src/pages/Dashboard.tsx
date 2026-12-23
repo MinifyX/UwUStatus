@@ -82,7 +82,7 @@ export function Dashboard() {
               aria-pressed={active}
               onClick={() => setState(active ? null : s)}
               className={`flex min-h-16 items-center gap-3 rounded-card border bg-surface px-4 py-3 text-left focus-visible:shadow-focus focus-visible:outline-none ${
-                active ? 'border-pink bg-pink-tint' : 'border-hairline hover:bg-pink-tint/45'
+                active ? 'border-accent bg-accent-tint' : 'border-hairline hover:bg-accent-tint/45'
               }`}
             >
               <Icon icon={STATE[s].icon} size="md" className={iconTone(s)} />
@@ -172,7 +172,7 @@ function MonitorRow({ m }: { m: OverviewItem }) {
     <li>
       <Link
         href={hrefOf({ name: 'monitor', id: m.id })}
-        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-xl px-3 py-2.5 text-ink no-underline hover:bg-pink-tint/45 focus-visible:shadow-focus focus-visible:outline-none md:grid-cols-[minmax(0,1fr)_auto_7rem_9rem_180px]"
+        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-xl px-3 py-2.5 text-ink no-underline hover:bg-accent-tint/45 focus-visible:shadow-focus focus-visible:outline-none md:grid-cols-[minmax(0,1fr)_auto_7rem_9rem_180px]"
       >
         <span className="min-w-0">
           <span className="flex items-center gap-2">

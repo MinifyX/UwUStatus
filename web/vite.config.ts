@@ -36,7 +36,7 @@ export default defineConfig({
     port: 5173,
     // Host and Origin stay `localhost:5173`, which the server's Host/Origin guard accepts.
     proxy: Object.fromEntries(
-      ['/api', '/healthz'].map((path) => [path, { target: server, changeOrigin: false }]),
+      ['/api', '/healthz', '/nyu'].map((path) => [path, { target: server, changeOrigin: false }]),
     ),
   },
   build: {

@@ -398,7 +398,7 @@ function FormBody({ monitor }: { monitor: Monitor | null }) {
             <label key={loc} className="flex min-h-9 items-center gap-2.5">
               <input
                 type="checkbox"
-                className="size-4 accent-pink"
+                className="size-4"
                 checked={d.locations.includes(loc)}
                 disabled={push && loc !== 'local'}
                 aria-invalid={errors.locations ? true : undefined}
@@ -428,7 +428,7 @@ function FormBody({ monitor }: { monitor: Monitor | null }) {
                 <input
                   type="radio"
                   name="quorum"
-                  className="mt-1 size-4 accent-pink"
+                  className="mt-1 size-4"
                   checked={d.quorum === q}
                   onChange={() => set('quorum', q)}
                 />
@@ -457,7 +457,7 @@ function FormBody({ monitor }: { monitor: Monitor | null }) {
                 <label key={c.id} className="flex min-h-9 items-center gap-2.5">
                   <input
                     type="checkbox"
-                    className="size-4 accent-pink"
+                    className="size-4"
                     checked={chosen.includes(c.id)}
                     onChange={(e) =>
                       setPicked(

@@ -17,6 +17,7 @@ import { toasts } from '../lib/hooks';
 import { useT, type Key, type Lang } from '../lib/i18n';
 import { hrefOf, type Route } from '../lib/router';
 import { Link } from './ui';
+import symbol from '../symbol.svg';
 
 export interface NavItem {
   route: Route;
@@ -150,7 +151,7 @@ export function Shell({
 
   const brand = (
     <Link href="/" className="no-underline" aria-label={t('nav.home')} data-uwu-reveal-origin>
-      <Wordmark product="Status" />
+      <Wordmark product="Status" icon={<img src={symbol} alt="" />} />
     </Link>
   );
 

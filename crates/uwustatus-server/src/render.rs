@@ -215,11 +215,14 @@ fn shell(v: &View, title: &str, main: &str) -> String {
 
 /// Nyu's painted pose, or `None` when the server has no poses (built from source).
 fn nyu_img(base: &str, pose: &str) -> Option<String> {
-    let (width, height) = crate::nyu::size(pose)?;
-    Some(format!(
+    crate::nyu::size(pose).map(|size| nyu_markup(base, pose, size))
+}
+
+fn nyu_markup(base: &str, pose: &str, (width, height): (u32, u32)) -> String {
+    format!(
         "<img class=\"nyu\" src=\"{base}/_status/nyu/{pose}.webp\" srcset=\"{base}/_status/nyu/{pose}@2x.webp 2x\" \
 width=\"{width}\" height=\"{height}\" alt=\"\">"
-    ))
+    )
 }
 
 fn day_bar(v: &View, day: &Day, last: bool) -> String {
@@ -575,5 +578,22 @@ pub fn state_color(state: MonState) -> &'static str {
         MonState::Degraded => "#8e5510",
         MonState::Down => "#b4233a",
         _ => "#716672",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn nyu_markup_under_base() {
+        assert_eq!(
+            super::nyu_markup("", "froh", (150, 120)),
+            "<img class=\"nyu\" src=\"/_status/nyu/froh.webp\" srcset=\"/_status/nyu/froh@2x.webp 2x\" \
+width=\"150\" height=\"120\" alt=\"\">"
+        );
+        assert_eq!(
+            super::nyu_markup("/s/slug", "muede", (90, 80)),
+            "<img class=\"nyu\" src=\"/s/slug/_status/nyu/muede.webp\" \
+srcset=\"/s/slug/_status/nyu/muede@2x.webp 2x\" width=\"90\" height=\"80\" alt=\"\">"
+        );
     }
 }

@@ -37,7 +37,9 @@ fn sizes(dir: &Path) -> HashMap<String, (u32, u32)> {
     let all: HashMap<String, Size> = serde_json::from_str(&text).unwrap_or_default();
     // Only poses whose picture is really there, so a page never shows a broken image.
     all.into_iter()
-        .filter(|(pose, _)| content_type(&format!("{pose}.webp")).is_some() && dir.join(format!("{pose}.webp")).is_file())
+        .filter(|(pose, _)| {
+            content_type(&format!("{pose}.webp")).is_some() && dir.join(format!("{pose}.webp")).is_file()
+        })
         .map(|(pose, s)| (pose, (s.width, s.height)))
         .collect()
 }
@@ -103,8 +105,11 @@ mod tests {
     #[test]
     fn serves_what_the_folder_holds_and_nothing_else() {
         let dir = tempfile::tempdir().unwrap();
-        std::fs::write(dir.path().join("uwu.json"), r#"{"froh":{"width":256,"height":214},"lampe":{"width":1,"height":2}}"#)
-            .unwrap();
+        std::fs::write(
+            dir.path().join("uwu.json"),
+            r#"{"froh":{"width":256,"height":214},"lampe":{"width":1,"height":2}}"#,
+        )
+        .unwrap();
         std::fs::write(dir.path().join("froh.webp"), "x").unwrap();
         let found = serve(dir.path(), "uwu.json");
         assert_eq!(found.status(), StatusCode::OK);

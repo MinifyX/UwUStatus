@@ -1,7 +1,7 @@
-// Theme/contrast/motion, kept per browser in localStorage (the same key the boot script reads).
+// Theme/contrast/motion/accent, kept per browser in localStorage (the same key the boot script reads).
 
 import { useEffect, useState } from 'react';
-import type { Appearance } from '@uwusuite/design';
+import { ACCENTS, type Accent, type Appearance } from '@uwusuite/design';
 
 export const APPEARANCE_KEY = 'uwustatus.appearance';
 const EVENT = 'uwustatus:appearance';
@@ -14,9 +14,10 @@ export function readAppearance(): Appearance {
       theme: parsed.theme ?? 'system',
       contrast: parsed.contrast ?? 'system',
       motion: parsed.motion ?? 'system',
+      accent: ACCENTS.includes(parsed.accent as Accent) ? parsed.accent : 'pink',
     };
   } catch {
-    return { theme: 'system', contrast: 'system', motion: 'system' };
+    return { theme: 'system', contrast: 'system', motion: 'system', accent: 'pink' };
   }
 }
 

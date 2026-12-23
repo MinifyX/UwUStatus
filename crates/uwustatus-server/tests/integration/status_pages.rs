@@ -169,7 +169,7 @@ async fn auto_lang_and_nyu_off() {
     assert_eq!(reply.headers[header::VARY], "Accept-Language");
     let html = text(&reply);
     assert!(html.contains("<html lang=\"en\">") && html.contains("All systems operational"));
-    assert!(html.contains("class=\"dot\"") && !html.contains("<svg"));
+    assert!(html.contains("class=\"dot\"") && !html.contains("class=\"nyu\""));
 }
 
 #[tokio::test]

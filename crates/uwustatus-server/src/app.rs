@@ -157,6 +157,7 @@ fn admin_router(state: &AppState) -> Router<AppState> {
     Router::new()
         .nest("/api", api)
         .route("/s/{*rest}", get(crate::status::preview))
+        .route("/nyu/{file}", get(crate::nyu::file))
         .fallback(web::assets)
         .layer(axum::middleware::from_fn_with_state(state.clone(), web::csrf))
 }

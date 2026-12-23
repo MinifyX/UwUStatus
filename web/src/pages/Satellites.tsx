@@ -301,7 +301,7 @@ function DeadManCard() {
               <label key={c.id} className="flex items-center gap-2">
                 <input
                   type="checkbox"
-                  className="size-4 accent-pink"
+                  className="size-4"
                   checked={d.channel_ids.includes(c.id)}
                   onChange={(e) =>
                     setD({ ...d, channel_ids: toggle(d.channel_ids, c.id, e.target.checked) })
@@ -387,7 +387,7 @@ function DeadManCard() {
                   <label key={m.id} className="flex items-center gap-2">
                     <input
                       type="checkbox"
-                      className="size-4 accent-pink"
+                      className="size-4"
                       checked={d.page_monitors.includes(m.id)}
                       onChange={(e) =>
                         setD({

@@ -1,12 +1,12 @@
 // One monitor: state per location, latency chart with range switch, events, pause/mute/delete.
 
 import { useState, type ReactNode } from 'react';
-import { Button, Card, CountUp, Dialog, Icon, ICONS, Segmented } from '@uwusuite/design';
+import { Button, Card, CountUp, Dialog, Hint, Icon, ICONS, Segmented } from '@uwusuite/design';
 import { api, configOf } from '../api/client';
 import type { HistoryRange, Monitor, MonitorEvent } from '../api/types';
 import { LatencyChart } from '../components/LatencyChart';
 import { asState, StateTag, STATE } from '../components/status';
-import { ButtonLink, Empty, ErrorBox, Loading, PageHeader } from '../components/ui';
+import { ButtonLink, ErrorBox, Loading, PageHeader } from '../components/ui';
 import { formatAgo, formatDateTime, formatLatency, formatUptime } from '../lib/format';
 import { toasts, useAction, useNow, useResource } from '../lib/hooks';
 import { useT } from '../lib/i18n';
@@ -52,7 +52,7 @@ export function MonitorDetail({ id }: { id: number }) {
       <>
         <PageHeader title={t('monitor.title')} back={back} />
         {missing ? (
-          <Empty title={t('monitor.missing')} mood="puzzled" />
+          <Hint tone="danger">{t('monitor.missing')}</Hint>
         ) : (
           <ErrorBox error={monitor.error} retry={monitor.reload} />
         )}

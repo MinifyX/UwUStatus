@@ -110,15 +110,19 @@ Auf jedem Host, ohne Session:
   keine fremden Quellen, CSP `default-src 'none'` + `'self'` für CSS/JS/Schrift. Das JS ist
   optional (Pfeiltasten über die Tagesbalken, Escape schließt Tooltips).
 - `imprint_url`/`privacy_url` (optional, nur http/https) stehen als Links im Fuß jeder Seite.
-- Gesamtzustand → Nyu: alle down → `outage`/sad, irgendwas down/degraded → `partial`/puzzled
-  (es gibt kein „worried“), Wartung → sleepy, sonst happy. `pending`/`paused` zählen nicht.
+- Gesamtzustand → Nyu (gemalte Pose): alle down → `outage`/`traurig`, irgendwas down/degraded →
+  `partial`/`guckt`, Wartung → `muede`, sonst `froh`. `pending`/`paused` zählen nicht.
+- Nyu-Posen (`nyu.rs`): privat (MinifyX/Nyu), nie im Quellcode. Nur das offizielle Image bekommt sie
+  per CI-Secret `NYU_TOKEN` nach `/usr/share/uwustatus/nyu` (`UWUSTATUS_NYU_DIR` überschreibt).
+  Ausgeliefert unter `/nyu/…` (Admin-App, `loadNyuPoses`) und `/_status/nyu/…` (Statusseiten).
+  Ohne Ordner: Admin-App ohne Nyu, Statusseite zeigt den farbigen Punkt.
 - 90 Tagesbalken in der Seiten-Zeitzone aus den Zustands-Events (`status::days`).
 - Vorfälle: `incidents::spawn` hört auf den Bus. down/degraded öffnet (oder ändert die
   Auswirkung des offenen), down mit `unreachable_via_parent` hängt den Monitor an den offenen
   Vorfall eines Vorfahren, up/paused schließt mit „behoben“. Wartung/pending ändern nichts.
   Wartungsfenster der nächsten 14 Tage erscheinen als geplante Wartung.
-- Assets: `web/scripts/status-assets.mjs` erzeugt die Nyu-SVGs und kopiert Schrift + `nyu.css`
-  aus `@uwusuite/design`; nach einem Design-Update neu ausführen.
+- Assets: `web/scripts/status-assets.mjs` kopiert die Schrift aus `@uwusuite/design`; nach einem
+  Design-Update neu ausführen.
 
 ## Verdichtung und Aufbewahrung
 

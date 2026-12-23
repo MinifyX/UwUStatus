@@ -8,7 +8,7 @@ import { useT } from '../lib/i18n';
 const W = 600;
 const H = 160;
 const STROKES = [
-  'stroke-pink',
+  'stroke-accent',
   'stroke-account-sky',
   'stroke-account-mint',
   'stroke-account-amber',

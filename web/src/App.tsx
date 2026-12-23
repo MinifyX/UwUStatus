@@ -5,8 +5,9 @@ import {
   Button,
   Field,
   ICONS,
-  Nyu,
+  NyuScene,
   revealFrom,
+  PasswordInput,
   TextInput,
   Toaster,
   Wordmark,
@@ -128,7 +129,7 @@ function SignIn({ onLocal }: { onLocal: () => void }) {
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-card border border-hairline bg-surface p-8 text-center">
-        <Nyu shell="box" mood="happy" size={96} title="" />
+        <NyuScene name="welcome" size={96} />
         <Wordmark product="Status" />
         <h1 className="m-0 text-section font-bold">{t('auth.title')}</h1>
         <p className="m-0 text-muted">{t('auth.intro')}</p>
@@ -155,9 +156,8 @@ function SignIn({ onLocal }: { onLocal: () => void }) {
             </Field>
             <Field label={t('auth.password')}>
               {(id) => (
-                <TextInput
+                <PasswordInput
                   id={id}
-                  type="password"
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

@@ -139,7 +139,7 @@ function MonitorChecks({
           <label key={m.id} className="flex items-center gap-2">
             <input
               type="checkbox"
-              className="size-4 accent-pink"
+              className="size-4"
               checked={value.includes(m.id)}
               onChange={(e) =>
                 onChange(e.target.checked ? [...value, m.id] : value.filter((x) => x !== m.id))

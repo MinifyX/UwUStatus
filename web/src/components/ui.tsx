@@ -9,11 +9,11 @@ import {
   Hint,
   Icon,
   ICONS,
-  Nyu,
+  NyuScene,
   Spinner,
   type ButtonSize,
   type ButtonVariant,
-  type NyuMood,
+  type NyuSceneName,
 } from '@uwusuite/design';
 import type { LucideIcon } from 'lucide-react';
 import { useT } from '../lib/i18n';
@@ -132,16 +132,10 @@ export function Empty({
 }: {
   title: string;
   body?: ReactNode;
-  mood?: NyuMood;
+  mood?: NyuSceneName;
   action?: ReactNode;
 }) {
   return (
-    <EmptyState
-      compact
-      art={<Nyu shell="box" mood={mood} size={64} title="" />}
-      title={title}
-      body={body}
-      action={action}
-    />
+    <EmptyState compact art={<NyuScene name={mood} />} title={title} body={body} action={action} />
   );
 }

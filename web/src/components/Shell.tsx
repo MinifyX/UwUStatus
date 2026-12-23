@@ -87,8 +87,8 @@ function NavList({ route, onGo }: { route: Route; onGo?: () => void }) {
               aria-current={active ? 'page' : undefined}
               className={`flex min-h-9 items-center gap-2.5 rounded-xl px-3 text-body no-underline focus-visible:shadow-focus focus-visible:outline-none ${
                 active
-                  ? 'bg-pink-tint font-semibold text-pink-ink'
-                  : 'text-ink hover:bg-pink-tint/45'
+                  ? 'bg-accent-tint font-semibold text-accent-ink'
+                  : 'text-ink hover:bg-accent-tint/45'
               }`}
             >
               <Icon icon={item.icon} size="sm" />
@@ -150,7 +150,7 @@ export function Shell({
 
   const brand = (
     <Link href="/" className="no-underline" aria-label={t('nav.home')} data-uwu-reveal-origin>
-      <Wordmark product="Status" shell="box" />
+      <Wordmark product="Status" />
     </Link>
   );
 

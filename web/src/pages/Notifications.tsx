@@ -12,6 +12,7 @@ import {
   Select,
   Tag,
   TextArea,
+  PasswordInput,
   TextInput,
   Toggle,
 } from '@uwusuite/design';
@@ -275,9 +276,8 @@ function ChannelDialog({
               hint={has ? t('notify.secretKeep') : undefined}
             >
               {(id) => (
-                <TextInput
+                <PasswordInput
                   id={id}
-                  type="password"
                   autoComplete="off"
                   required={s.required && !has}
                   placeholder={has ? '••••••••' : undefined}
@@ -461,9 +461,8 @@ function SmtpCard() {
             hint={smtp.data?.password_set ? t('notify.secretKeep') : undefined}
           >
             {(id) => (
-              <TextInput
+              <PasswordInput
                 id={id}
-                type="password"
                 autoComplete="off"
                 placeholder={smtp.data?.password_set ? '••••••••' : undefined}
                 value={draft.password ?? ''}

@@ -7,6 +7,7 @@ import {
   Field,
   Hint,
   ICONS,
+  AccentPicker,
   Segmented,
   SettingRow,
   TextInput,
@@ -183,6 +184,13 @@ export function AppearanceCard() {
               { value: 'on', label: t('look.on') },
               { value: 'off', label: t('look.off') },
             ]}
+          />
+        </SettingRow>
+        <SettingRow label={t('look.accent')}>
+          <AccentPicker
+            label={t('look.accent')}
+            value={a.accent ?? 'pink'}
+            onChange={(accent) => set({ accent })}
           />
         </SettingRow>
       </div>

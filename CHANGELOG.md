@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- New app icon: the UwUStatus sticker (a status page with uptime bars and a green check) as favicon, PWA icon and in front of the wordmark.
+- Web app on `@uwusuite/design` 2.12.1.
+- Image: Nyu's poses come from the now public Nyu repository without a token; a release build fails instead of shipping without Nyu.
+
 ## 0.3.0
 
 - Status pages: optional footer links to a legal notice and a privacy policy, set per page in the editor (http/https only). The satellite's emergency page takes them from `[emergency] imprint_url` and `privacy_url` in `satellite.toml`.

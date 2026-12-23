@@ -1,7 +1,7 @@
 //! Nyu's painted poses: `/nyu/…` for the admin app (`loadNyuPoses("/nyu/")`) and
 //! `/_status/nyu/…` for the status pages.
 //!
-//! The pictures are private and never part of this source: only the official image copies the Nyu
+//! The pictures (MinifyX/Nyu, all rights reserved) are never part of this source: only the official image copies the Nyu
 //! repo's `assets/` (with `uwu.json`) into the folder. Without it every request is a 404, the admin
 //! app shows no Nyu and the status pages show the coloured dot instead.
 

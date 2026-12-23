@@ -31,6 +31,7 @@ import { ApiTokens } from './pages/ApiTokens';
 import { Incidents } from './pages/Incidents';
 import { StatusPages } from './pages/StatusPages';
 import { Satellites } from './pages/Satellites';
+import symbol from './symbol.svg';
 
 type Auth =
   | { state: 'loading' }
@@ -130,7 +131,7 @@ function SignIn({ onLocal }: { onLocal: () => void }) {
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-card border border-hairline bg-surface p-8 text-center">
         <NyuScene name="welcome" size={96} />
-        <Wordmark product="Status" />
+        <Wordmark product="Status" icon={<img src={symbol} alt="" />} />
         <h1 className="m-0 text-section font-bold">{t('auth.title')}</h1>
         <p className="m-0 text-muted">{t('auth.intro')}</p>
         {methods.error && <ErrorBox error={methods.error} retry={methods.reload} />}

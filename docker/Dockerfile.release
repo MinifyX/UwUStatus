@@ -13,7 +13,7 @@ RUN chmod 755 /usr/local/bin/uwustatus && install -d -o 10001 -g 10001 /data
 FROM gcr.io/distroless/cc-debian13@sha256:159783207c2cd44c2aa5715961d13c8612368ac9bd450f887e3f08fc8ea461e3
 COPY --from=prep /usr/local/bin/uwustatus /usr/local/bin/uwustatus
 COPY --from=prep --chown=10001:10001 /data /data
-# Nyu's painted poses, from the private Nyu repo in CI (empty without NYU_TOKEN): crates/uwustatus-server/src/nyu.rs.
+# Nyu's painted poses, fetched from MinifyX/Nyu in CI: crates/uwustatus-server/src/nyu.rs.
 COPY dist/nyu/ /usr/share/uwustatus/nyu/
 USER 10001:10001
 ENV UWUSTATUS_DATA_DIR=/data \

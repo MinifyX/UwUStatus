@@ -112,8 +112,8 @@ Auf jedem Host, ohne Session:
 - `imprint_url`/`privacy_url` (optional, nur http/https) stehen als Links im Fuß jeder Seite.
 - Gesamtzustand → Nyu (gemalte Pose): alle down → `outage`/`traurig`, irgendwas down/degraded →
   `partial`/`guckt`, Wartung → `muede`, sonst `froh`. `pending`/`paused` zählen nicht.
-- Nyu-Posen (`nyu.rs`): privat (MinifyX/Nyu), nie im Quellcode. Nur das offizielle Image bekommt sie
-  per CI-Secret `NYU_TOKEN` nach `/usr/share/uwustatus/nyu` (`UWUSTATUS_NYU_DIR` überschreibt).
+- Nyu-Posen (`nyu.rs`): aus dem öffentlichen MinifyX/Nyu (alle Rechte vorbehalten), nie im
+  Quellcode. Die CI holt sie per `nyu-assets` (ohne Token, bricht ohne Posen ab) ins Image nach `/usr/share/uwustatus/nyu` (`UWUSTATUS_NYU_DIR` überschreibt).
   Ausgeliefert unter `/nyu/…` (Admin-App, `loadNyuPoses`) und `/_status/nyu/…` (Statusseiten).
   Ohne Ordner: Admin-App ohne Nyu, Statusseite zeigt den farbigen Punkt.
 - 90 Tagesbalken in der Seiten-Zeitzone aus den Zustands-Events (`status::days`).
